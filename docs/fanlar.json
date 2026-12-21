@@ -1,0 +1,4 @@
+[
+ {"id": "biologiya", "nom": "Biologiya", "testlar": "testlar.json", "nazariya": "nazariya/", "izoh": "Nazariya va testlar “Biologiya” qoʻllanmasi va mashq daftari (20 modul) asosida."},
+ {"id": "kimyo", "nom": "Kimyo", "testlar": "fanlar/kimyo/testlar.json", "nazariya": "fanlar/kimyo/nazariya/", "izoh": "", "tayyor": false}
+]

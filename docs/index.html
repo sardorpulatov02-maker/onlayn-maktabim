@@ -41,6 +41,11 @@ summary{padding:14px 2px;font-weight:700;cursor:pointer;min-height:44px}
 .thc math{font-size:1.05em}
 .vid{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--soft);margin-bottom:8px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
 .vid i{width:32px;height:32px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+
+.fans{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding:2px}
+.fan{flex:none;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.fan[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.fan:disabled{opacity:.55;cursor:default}.fan small{display:block;font-size:11px;font-weight:600;line-height:1}
 .tag{font-size:12px;color:var(--gd);font-weight:700}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .btn{background:var(--g);color:#fff;border-radius:12px;padding:12px 16px;min-height:44px;font-weight:700;flex:1 1 140px}
@@ -87,7 +92,10 @@ const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LV = {1:'Oson',2:'Oʻrtacha',3:'Qiyin'};
 let DB = null, MODS = {}, AUTO = {}, ADM = {edits:{}, video:{}};
-const TH = {};  // modul nazariyasi (yuklangani)
+const TH = {};  // modul nazariyasi (yuklangani), kalit: fan/modul
+let FANLAR = [], FAN = null, RAWC = null;
+// Biologiya eski kalitlarini saqlaydi (o'quvchilar natijasi yo'qolmasin), boshqa fanlar prefiks bilan
+const rk = m => FAN.id === 'biologiya' ? m : `${FAN.id}:${m}`;
 const lvl = t => (ADM.edits[t.id]?.qiyinlik) || AUTO[t.id] || t.qiyinlik;  // admin > avtomatik > muallif
 
 // ---- saqlash: har bir savol bo'yicha natija + javoblar jurnali (keyin serverga yuboriladi)
@@ -111,7 +119,7 @@ function modStat(m) {
 
 // ---- holat (sahifa yangilansa ham saqlanadi)
 let S = {view:'home'};
-window.claude?.hot?.snapshot(() => S);
+window.claude?.hot?.snapshot(() => ({...S, fan: FAN?.id}));
 
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function startQuiz(title, pool, n = 10) {
@@ -147,9 +155,10 @@ function home() {
   const wrong = DB.filter(t => store.q[t.id] && !store.q[t.id].last);
   const name = tg?.initDataUnsafe?.user?.first_name;
   return `<header><div class="in">
-    <h1>Onlayn maktabim</h1><p>${name ? esc(name) + ', ' : ''}Biologiya · 5–11-sinf va abituriyentlar uchun ${DB.length} ta test</p>
+    <h1>Onlayn maktabim</h1><p>${name ? esc(name) + ', ' : ''}${esc(FAN.nom)} · 5–11-sinf va abituriyentlar uchun ${DB.length} ta test</p>
     <div class="stats"><div><b>${seen}</b><span>yechilgan</span></div><div><b>${seen ? Math.round(ok / seen * 100) : 0}%</b><span>toʻgʻri</span></div><div><b>${streak()}</b><span>kun ketma-ket</span></div></div>
   </div></header><main>
+    ${FANLAR.length > 1 ? `<div class="fans">${FANLAR.map(f => `<button class="fan" data-fan="${esc(f.id)}" aria-pressed="${f.id === FAN.id}" ${f.tayyor === false ? 'disabled' : ''}>${esc(f.nom)}${f.tayyor === false ? '<small>tez kunda</small>' : ''}</button>`).join('')}</div>` : ''}
     <div class="card row">
       <button class="btn y" data-a="mix">Aralash test · 20 ta</button>
       <button class="btn alt" data-a="wrong" ${wrong.length ? '' : 'disabled style="opacity:.5"'}>Xatolar ustida ishlash${wrong.length ? ' · ' + wrong.length : ''}</button>
@@ -157,22 +166,23 @@ function home() {
     </div>
     <h2>Modullar</h2>
     ${Object.keys(MODS).map(Number).map(m => { const s = modStat(m); return `<button class="mod" data-m="${m}">
-      <span class="n">${m}</span><span><span class="t">${esc(MODS[m])}</span>${store.read[m] ? '<span class="tag"> · nazariya ✓</span>' : ''}<div class="bar"><i style="width:${s.seen / s.total * 100}%"></i></div></span>
+      <span class="n">${m}</span><span><span class="t">${esc(MODS[m])}</span>${store.read[rk(m)] ? '<span class="tag"> · nazariya ✓</span>' : ''}<div class="bar"><i style="width:${s.seen / s.total * 100}%"></i></div></span>
       <span class="p">${s.seen}/${s.total}</span></button>`; }).join('')}
-    <p class="note">Nazariya va testlar “Biologiya” qoʻllanmasi va mashq daftari (20 modul) asosida. ${Bio.remote() ? '' : '<a href="admin.html" style="color:var(--gd)">Oʻqituvchi paneli</a>'}</p>
+    <p class="note">${esc(FAN.izoh || '')} ${Bio.remote() ? '' : '<a href="admin.html" style="color:var(--gd)">Oʻqituvchi paneli</a>'}</p>
   </main>`;
 }
 function theory(m) {
-  const d = TH[m];
+  const d = TH[FAN.id + '/' + m];
   if (!d) { loadTheory(m); return '<div class="card">Nazariya yuklanmoqda…</div>'; }
-  const vids = ADM.video[m] || [];
+  const vids = ADM.video[rk(m)] || [];
   // Nazariya matni o'zimizning qo'llanmadan (Word) tayyorlangan, ruxsat etilgan teglar bilan tozalangan HTML
   return `${vids.length ? `<div class="card"><h2 style="margin:0 0 10px">Video darslar</h2>${vids.map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" data-link="${esc(v.url)}"><i>▶</i>${esc(v.t || v.url)}</a>`).join('')}</div>` : ''}
     <div class="card th">${d.bolimlar.map((s, i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(s.t)}</summary><div class="thc">${s.html}</div></details>`).join('')}</div>
     <button class="btn" style="width:100%;margin-bottom:12px" data-a="totest">Oʻqib chiqdim · topshiriqlarga oʻtish</button>`;
 }
 async function loadTheory(m) {
-  try { const r = await fetch(`nazariya/${m}.json`); TH[m] = await r.json(); } catch { TH[m] = {bolimlar: [{t: 'Nazariya yuklanmadi', html: '<p>Internet aloqasini tekshirib, qayta oching.</p>'}]}; }
+  const k = FAN.id + '/' + m;
+  try { const r = await fetch(`${FAN.nazariya}${m}.json`); if (!r.ok) throw 0; TH[k] = await r.json(); } catch { TH[k] = {bolimlar: [{t: 'Nazariya yuklanmadi', html: '<p>Internet aloqasini tekshirib, qayta oching.</p>'}]}; }
   if (S.view === 'mod' && S.m === m) render();
 }
 function modView() {
@@ -184,7 +194,7 @@ function modView() {
     <h2 style="margin:16px 0 0">Qiyinlik</h2>
     <div class="chips">${['Hammasi','Oson','Oʻrtacha','Qiyin'].map((x, i) => `<button class="chip" data-lv="${i}" aria-pressed="${lv === i}">${x}</button>`).join('')}</div>
     <div class="row"><button class="btn" data-a="go10">10 ta savol</button><button class="btn alt" data-a="goall">Butun modul</button></div>
-    ${store.read[m] ? '' : '<p class="muted" style="margin:12px 0 0">Avval nazariyani oʻqib chiqish tavsiya etiladi.</p>'}</div>`}</main>`;
+    ${store.read[rk(m)] ? '' : '<p class="muted" style="margin:12px 0 0">Avval nazariyani oʻqib chiqish tavsiya etiladi.</p>'}</div>`}</main>`;
 }
 function quiz() {
   const t = byId[S.ids[S.i]];
@@ -229,6 +239,7 @@ function render() {
 app.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const a = b.dataset.a;
+  if (b.dataset.fan) { loadFan(b.dataset.fan).then(() => { S = {view:'home'}; render(); }); return; }
   if (b.dataset.m) { S = {view:'mod', m:+b.dataset.m, lv:0, tab:'naz'}; render(); scrollTo(0, 0); return; }
   if (b.dataset.tab) { S.tab = b.dataset.tab; render(); return; }
   if (b.dataset.lv) { S.lv = +b.dataset.lv; render(); return; }
@@ -241,22 +252,32 @@ app.addEventListener('click', e => {
   else if (a === 'go10') startQuiz(`${S.m}-modul`, pool(), 10);
   else if (a === 'goall') startQuiz(`${S.m}-modul`, pool(), 999);
   else if (a === 'next') next();
-  else if (a === 'totest') { store.read[S.m] = true; save(); S.tab = 'test'; render(); scrollTo(0, 0); }
+  else if (a === 'totest') { store.read[rk(S.m)] = true; save(); S.tab = 'test'; render(); scrollTo(0, 0); }
   else if (a === 'again') { const ids = S.ans.map(x => x.id); S = {view:'quiz', title:S.title, ids: shuffle(ids), i:0, picked:null, ans:[], t0:Date.now(), back:S.back}; render(); }
 });
 app.addEventListener('click', e => { const a = e.target.closest('a[data-link]'); if (a && tg?.openLink) { e.preventDefault(); tg.openLink(a.dataset.link); } });
 tg?.BackButton?.onClick(() => { S = S.view === 'quiz' ? S.back : {view:'home'}; render(); });
 
+const FANCACHE = {};
+async function loadFan(id) {
+  FAN = FANLAR.find(f => f.id === id && f.tayyor !== false) || FANLAR[0];
+  try { localStorage.setItem('bio_fan', FAN.id); } catch {}
+  const d = FANCACHE[FAN.id] ??= await (await fetch(FAN.testlar)).json();
+  DB = Bio.apply(d.testlar, ADM).filter(t => !t.off); MODS = d.modullar;
+  if (!RAWC) try { const an = Bio.analyze(DB); for (const k in an) if (an[k].auto) AUTO[k] = an[k].auto; } catch {}
+  byId = Object.fromEntries(DB.map(t => [t.id, t]));
+}
 async function boot(saved) {
   tg?.ready(); tg?.expand();
-  const r = await fetch('testlar.json'); const d = await r.json();
-  const c = await Bio.content();
-  if (c) { ADM = {edits: c.edits || {}, video: c.video || {}}; AUTO = c.auto || {}; }
+  try { FANLAR = await (await fetch('fanlar.json')).json(); } catch { FANLAR = [{id: 'biologiya', nom: 'Biologiya', testlar: 'testlar.json', nazariya: 'nazariya/'}]; }
+  RAWC = await Bio.content();
+  if (RAWC) { ADM = {edits: RAWC.edits || {}, video: RAWC.video || {}}; AUTO = RAWC.auto || {}; }
   else ADM = Bio.admin();
-  DB = Bio.apply(d.testlar, ADM).filter(t => !t.off); MODS = d.modullar;
-  if (!c) try { const an = Bio.analyze(DB); for (const k in an) if (an[k].auto) AUTO[k] = an[k].auto; } catch {}
-  Bio.flush(); byId = Object.fromEntries(DB.map(t => [t.id, t]));
+  let last = null; try { last = localStorage.getItem('bio_fan'); } catch {}
+  await loadFan(saved?.fan || last || 'biologiya');
+  Bio.flush();
   if (saved?.view && (saved.view !== 'quiz' || saved.ids?.every(i => byId[i]))) S = saved;
+  S.fan = FAN.id;
   render();
 }
 boot(); window.claude?.hot?.ready?.(d => { if (DB && d?.view) { S = d; render(); } });
