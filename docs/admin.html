@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin panel · Biologiya</title>
+<meta name="claude:search" content="Biologiya test ilovasi uchun o'qituvchi admin paneli. Savollar statistikasi: yechilish foizi, ajratish kuchi, variantlar tanlanishi; shubhali savollar avtomatik belgilanadi, qiyinlik avtomatik aniqlanadi. Savolni tahrirlash, o'chirish va modullarga video dars havolasini qo'shish mumkin.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfb,#0f1712);--hd:light-dark(#e4f5ea,#173322);--hdi:light-dark(#0f5132,#e6efe8);--card:light-dark(#fff,#18231b);--ink:light-dark(#14201a,#e6efe8);--mute:light-dark(#5b6b61,#93a69a);--g:#23935a;--gd:light-dark(#17703f,#3fb075);--acc:#f5c04a;--bad:#d2483a;--warn:#e08a1e;--line:light-dark(#e3ebe5,#26352b);--soft:light-dark(#f1f7f2,#121c15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--hd);color:var(--hdi);padding:22px 16px 18px}
+.in{max-width:980px;margin:0 auto}
+main{max-width:980px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:32px;line-height:1.05;margin:0 0 4px}
+h2{font-size:18px;margin:0 0 10px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.kpi div{background:light-dark(#fff,rgba(255,255,255,.07));border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{font-size:13px}
+@media(max-width:560px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.btn{background:var(--g);color:#fff;border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--bad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{flex:1;min-height:44px;border-radius:10px;font-weight:700;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--gd);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+input,select,textarea{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+textarea{min-height:110px;resize:vertical}
+label{font-size:14px;font-weight:600;display:block;margin:10px 0 4px}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.5fr);gap:8px}
+@media(max-width:640px){.filters{grid-template-columns:1fr}}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:start;padding:12px;border-radius:12px;border:1.5px solid var(--line);margin-bottom:8px;background:var(--card)}
+.q .t{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.q .m{font-size:13px;color:var(--mute)}
+.q .num{text-align:end;font-size:13px;color:var(--mute);white-space:nowrap}
+.q .num b{display:block;font-size:18px;color:var(--ink)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;grid-column:1/-1}
+.chip{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--soft);color:var(--mute)}
+.chip.w3{background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad)}
+.chip.w2{background:color-mix(in srgb,var(--warn) 18%,var(--card));color:var(--warn)}
+.chip.w0{background:color-mix(in srgb,var(--g) 14%,var(--card));color:var(--gd)}
+.flag{padding:8px 12px;border-radius:10px;margin-bottom:6px;font-weight:600}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.dist{display:grid;grid-template-columns:28px minmax(0,1fr) 48px;gap:8px;align-items:center;margin-bottom:6px;font-size:14px}
+.dist .b{height:18px;border-radius:5px;background:var(--soft);overflow:hidden}
+.dist .b i{display:block;height:100%;background:var(--mute)}
+.dist.ok .b i{background:var(--g)}
+.dist.ok b{color:var(--gd)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.st div{background:var(--soft);border-radius:10px;padding:8px 10px}.st b{display:block;font-size:20px}.st span{font-size:12px;color:var(--mute)}
+@media(max-width:480px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.muted{color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 8px;align-items:center}
+.vid{display:flex;gap:8px;align-items:center;padding:10px;border-radius:10px;background:var(--soft);margin-bottom:6px}
+.vid span{flex:1;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;display:none}
+pre{background:var(--soft);padding:12px;border-radius:10px;max-height:300px;overflow:auto;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="in"><h1>Admin panel</h1><div id="sub">Yuklanmoqda…</div><div class="kpi" id="kpi"></div></div></header>
+<main id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="stats.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV = Bio.LV;
+let RAW = [], MODS = {}, T = [], AN = {}, ADM = Bio.admin();
+const REMOTE = Bio.remote();  // Telegram ichida: server rejimi
+let LOG = [], USERS = 0;
+const logArr = () => REMOTE ? LOG : Bio.allLog();
+async function saveEdit(id, data) { if (REMOTE) await Bio.call('/admin/edit', {id, data}); if (data) ADM.edits[id] = data; else delete ADM.edits[id]; if (!REMOTE) Bio.saveAdmin(ADM); }
+async function saveVideo() { if (REMOTE) await Bio.call('/admin/video', {video: ADM.video}); else Bio.saveAdmin(ADM); }
+let S = {tab: 'q', m: 0, f: 'flag', s: '', sel: null, vm: 1};
+window.claude?.hot?.snapshot(() => S);
+
+function toast(t) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => e.style.display = 'none', 2200); }
+function refresh() { if (!REMOTE) ADM = Bio.admin(); T = Bio.apply(RAW, ADM); AN = Bio.analyze(T, logArr()); render(); }
+const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+
+function kpi() {
+  const log = logArr().length, flagged = T.filter(t => (AN[t.id]?.score || 0) >= 3).length;
+  const changed = T.filter(t => AN[t.id]?.auto && AN[t.id].auto !== t.qiyinlik).length;
+  $('sub').textContent = REMOTE ? `Server: ${USERS} ta foydalanuvchi javoblari asosida` : Bio.hasDemo() ? 'Brauzer rejimi: sinov maʼlumoti (300 virtual oʻquvchi)' : 'Brauzer rejimi: faqat shu qurilmadagi javoblar';
+  $('kpi').innerHTML = [[T.length, 'savol'], [log, 'javob'], [flagged, 'shubhali savol'], [changed, 'qiyinligi oʻzgargan']].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+function list() {
+  let r = T.filter(t => (!S.m || t.modul === S.m) && (!S.s || (t.savol + t.A + t.B + t.C + t.D + t.id).toLowerCase().includes(S.s.toLowerCase())));
+  if (S.f === 'flag') r = r.filter(t => (AN[t.id]?.score || 0) >= 3).sort((a, b) => AN[b.id].score - AN[a.id].score);
+  else if (S.f === 'lvl') r = r.filter(t => AN[t.id]?.auto && AN[t.id].auto !== t.qiyinlik);
+  else if (S.f === 'off') r = r.filter(t => t.off);
+  else if (S.f === 'edit') r = r.filter(t => ADM.edits[t.id]);
+  const shown = r.slice(0, 100);
+  return `${!REMOTE && logArr().length < 500 ? `<div class="card"><h2>Maʼlumot hali kam</h2><p class="muted" style="margin:0 0 10px">Savollarni baholash uchun har biriga kamida ${Bio.MIN} ta javob kerak. Tizim qanday ishlashini hozir koʻrish uchun 300 ta virtual oʻquvchi javoblarini yarating. Ularda ataylab bir nechta “yomon” savol bor.</p><button class="btn" data-a="demo">Sinov maʼlumotini yaratish</button></div>` : ''}
+  <div class="card"><div class="filters">
+    <select id="fm" aria-label="Modul"><option value="0">Barcha modullar</option>${Object.entries(MODS).map(([m, n]) => `<option value="${m}" ${+m === S.m ? 'selected' : ''}>${m}. ${esc(n)}</option>`).join('')}</select>
+    <select id="ff" aria-label="Holat">${[['flag', 'Shubhali savollar'], ['all', 'Barcha savollar'], ['lvl', 'Qiyinligi oʻzgargan'], ['edit', 'Tahrirlangan'], ['off', 'Oʻchirilgan']].map(([v, t]) => `<option value="${v}" ${v === S.f ? 'selected' : ''}>${t}</option>`).join('')}</select>
+    <input id="fs" type="search" placeholder="Matn yoki raqam boʻyicha qidirish" value="${esc(S.s)}">
+  </div><p class="muted" style="margin:10px 0 0">${r.length} ta savol${r.length > 100 ? ' (birinchi 100 tasi koʻrsatilgan)' : ''}</p></div>
+  ${shown.map(t => { const a = AN[t.id] || {n: 0, flags: []};
+    return `<button class="q" data-q="${esc(t.id)}"><span><span class="m">${t.modul}-modul, ${t.raqam}-savol · ${LV[t.qiyinlik]}${t.off ? ' · oʻchirilgan' : ''}${ADM.edits[t.id] ? ' · tahrirlangan' : ''}</span><span class="t">${esc(t.savol)}</span></span>
+    <span class="num"><b>${pct(a.p)}</b>${a.n} javob</span>
+    ${a.flags.length ? `<span class="chips">${a.flags.map(f => `<span class="chip w${f.w}">${esc(f.t)}</span>`).join('')}</span>` : ''}</button>`; }).join('') || '<div class="card muted">Bu filtr boʻyicha savol yoʻq.</div>'}`;
+}
+
+function detail() {
+  const t = T.find(x => x.id === S.sel), a = AN[t.id] || {n: 0, flags: []}, e = ADM.edits[t.id] || {};
+  const dist = (d, n) => 'ABCD'.split('').map(L => `<div class="dist ${L === t.javob ? 'ok' : ''}"><b>${L}</b><span class="b"><i style="width:${n ? d[L] / n * 100 : 0}%"></i></span><span>${n ? Math.round(d[L] / n * 100) : 0}%</span></div>`).join('');
+  return `<div class="row" style="margin-bottom:12px"><button class="btn alt" data-a="back">← Roʻyxatga qaytish</button><span class="muted">${t.modul}-modul. ${esc(MODS[t.modul])}, ${t.raqam}-savol</span></div>
+  <div class="grid2"><div>
+    <div class="card"><h2>Tahlil</h2>
+      <div class="st"><div><b>${a.n}</b><span>javob</span></div><div><b>${pct(a.p)}</b><span>toʻgʻri yechgan</span></div><div><b>${a.D == null ? '—' : a.D.toFixed(2)}</b><span>ajratish kuchi</span></div><div><b>${a.ms ? Math.round(a.ms / 1000) + ' s' : '—'}</b><span>oʻrtacha vaqt</span></div></div>
+      <p class="muted" style="margin:0 0 10px">Qiyinlik: muallif boʻyicha <b>${LV[t.asl.qiyinlik]}</b>, javoblar boʻyicha <b>${a.auto ? LV[a.auto] : `aniqlanmagan (${Bio.MIN} tadan kam javob)`}</b>.</p>
+      ${a.flags.map(f => `<div class="flag chip w${f.w}" style="display:block;font-size:14px">${esc(f.t)}</div>`).join('')}
+      ${a.n ? `<h2 style="margin-top:14px">Variantlar tanlanishi</h2>${dist(a.d, a.n)}
+      ${a.hi?.n ? `<h2 style="margin-top:14px">Kuchli oʻquvchilar tanlovi <span class="muted">(${a.hi.n} javob)</span></h2>${dist(a.hi.d, a.hi.n)}` : ''}` : '<p class="muted">Bu savolga hali javob berilmagan.</p>'}
+      <p class="muted" style="margin:12px 0 0">Ajratish kuchi: kuchli va kuchsiz oʻquvchilar natijasi farqi. 0,3 dan yuqori — yaxshi savol, 0,1 dan past — qayta koʻrish kerak.</p>
+    </div></div>
+    <div><form class="card" id="ef"><h2>Tahrirlash</h2>
+      <label for="e-savol">Savol matni</label><textarea id="e-savol">${esc(t.savol)}</textarea>
+      <label>Variantlar</label><div class="opts">${'ABCD'.split('').map(L => `<b>${L}</b><input id="e-${L}" value="${esc(t[L])}" aria-label="${L} variant">`).join('')}</div>
+      <div class="grid2" style="gap:8px"><div><label for="e-javob">Toʻgʻri javob</label><select id="e-javob">${'ABCD'.split('').map(L => `<option ${L === t.javob ? 'selected' : ''}>${L}</option>`).join('')}</select></div>
+      <div><label for="e-q">Qiyinlik</label><select id="e-q"><option value="0">Avtomatik${a.auto ? ' (' + LV[a.auto] + ')' : ''}</option>${[1, 2, 3].map(v => `<option value="${v}" ${e.qiyinlik === v ? 'selected' : ''}>${LV[v]} (qoʻlda)</option>`).join('')}</select></div></div>
+      <label for="e-izoh">Izoh (oʻquvchiga javobdan keyin koʻrsatiladi)</label><textarea id="e-izoh" style="min-height:70px">${esc(t.izoh || '')}</textarea>
+      <label class="row" style="font-weight:600"><input type="checkbox" id="e-off" style="width:22px;min-height:22px" ${t.off ? 'checked' : ''}> Savolni oʻchirish (oʻquvchilarga koʻrinmaydi)</label>
+      <div class="row" style="margin-top:12px"><button class="btn" type="submit">Saqlash</button>${ADM.edits[t.id] ? '<button class="btn alt" type="button" data-a="reset">Asl holiga qaytarish</button>' : ''}</div>
+    </form></div></div>`;
+}
+
+function videos() {
+  const v = ADM.video[S.vm] || [];
+  return `<div class="card"><h2>Modulga video dars qoʻshish</h2>
+    <label for="vm">Modul</label><select id="vm">${Object.entries(MODS).map(([m, n]) => `<option value="${m}" ${+m === S.vm ? 'selected' : ''}>${m}. ${esc(n)}</option>`).join('')}</select>
+    <div style="margin-top:12px">${v.map((x, i) => `<div class="vid"><span><b>${esc(x.t)}</b><br><span class="muted">${esc(x.url)}</span></span><button class="btn alt" data-vdel="${i}">Oʻchirish</button></div>`).join('') || '<p class="muted">Bu modulda hali video yoʻq.</p>'}</div>
+    <form id="vf"><label for="vt">Video nomi</label><input id="vt" placeholder="Masalan: Hujayra tuzilishi, 1-qism">
+    <label for="vu">Havola (YouTube va boshqalar)</label><input id="vu" type="url" placeholder="https://youtu.be/...">
+    <button class="btn" type="submit" style="margin-top:12px">Qoʻshish</button></form>
+    <p class="muted">Videoni YouTube’ga “roʻyxatda yoʻq” (unlisted) qilib yuklasangiz, hosting bepul boʻladi. Video oʻquvchiga nazariya boʻlimining boshida chiqadi.</p></div>`;
+}
+
+function exportView() {
+  const json = JSON.stringify(ADM, null, 1);
+  return `<div class="card"><h2>Oʻzgarishlar</h2><p class="muted">${Object.keys(ADM.edits).length} ta savol tahrirlangan, ${Object.values(ADM.video).flat().length} ta video qoʻshilgan. ${REMOTE ? 'Ular serverda saqlangan va barcha oʻquvchilarga yetib boradi.' : 'Brauzer rejimi: ular faqat shu brauzerda saqlanadi.'} Zaxira uchun nusxa oling.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn" data-a="copy">Nusxa olish</button>${REMOTE ? '' : Bio.hasDemo() ? '<button class="btn red" data-a="undemo">Sinov maʼlumotini oʻchirish</button>' : '<button class="btn alt" data-a="demo">Sinov maʼlumotini yaratish</button>'}</div>
+    <pre>${esc(json)}</pre></div>`;
+}
+
+function render() {
+  kpi();
+  const tabs = `<div class="tabs">${[['q', 'Savollar'], ['v', 'Video darslar'], ['x', 'Eksport']].map(([k, t]) => `<button data-tab="${k}" aria-pressed="${S.tab === k}">${t}</button>`).join('')}</div>`;
+  $('app').innerHTML = tabs + (S.tab === 'v' ? videos() : S.tab === 'x' ? exportView() : S.sel && T.some(t => t.id === S.sel) ? detail() : list());
+}
+
+const app = $('app');
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab) { S.tab = b.dataset.tab; S.sel = null; render(); return; }
+  if (b.dataset.q) { S.sel = b.dataset.q; render(); scrollTo(0, 0); return; }
+  if (b.dataset.vdel) { ADM.video[S.vm].splice(+b.dataset.vdel, 1); saveVideo().then(() => { toast('Oʻchirildi'); refresh(); }, () => toast('Saqlanmadi, internetni tekshiring')); return; }
+  const a = b.dataset.a;
+  if (a === 'back') { S.sel = null; render(); }
+  else if (a === 'demo') { b.textContent = 'Yaratilmoqda…'; setTimeout(() => { if (!Bio.setDemo(Bio.makeDemo(RAW))) toast('Brauzer xotirasi yetmadi'); else toast('Sinov maʼlumoti yaratildi'); S.f = 'flag'; refresh(); }, 30); }
+  else if (a === 'undemo') { Bio.setDemo(null); toast('Sinov maʼlumoti oʻchirildi'); refresh(); }
+  else if (a === 'reset') saveEdit(S.sel, null).then(() => { toast('Asl holiga qaytarildi'); refresh(); }, () => toast('Saqlanmadi, internetni tekshiring'));
+  else if (a === 'copy') navigator.clipboard?.writeText(JSON.stringify(ADM, null, 1)).then(() => toast('Nusxa olindi'), () => toast('Nusxa olib boʻlmadi'));
+});
+app.addEventListener('input', e => { if (e.target.id === 'fs') { S.s = e.target.value; const p = e.target.selectionStart; render(); const f = $('fs'); f.focus(); f.setSelectionRange(p, p); } });
+app.addEventListener('change', e => {
+  if (e.target.id === 'fm') { S.m = +e.target.value; render(); }
+  if (e.target.id === 'ff') { S.f = e.target.value; render(); }
+  if (e.target.id === 'vm') { S.vm = +e.target.value; render(); }
+});
+app.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'vf') {
+    const t = $('vt').value.trim(), url = $('vu').value.trim();
+    if (!/^https?:\/\//.test(url)) { toast('Toʻgʻri havola kiriting (https://...)'); return; }
+    (ADM.video[S.vm] ??= []).push({t: t || url, url}); saveVideo().then(() => { toast('Video qoʻshildi'); refresh(); }, () => { ADM.video[S.vm].pop(); toast('Saqlanmadi, internetni tekshiring'); }); return;
+  }
+  if (e.target.id === 'ef') {
+    const t = RAW.find(x => x.id === S.sel), ed = {};
+    const v = {savol: $('e-savol').value.trim(), A: $('e-A').value.trim(), B: $('e-B').value.trim(), C: $('e-C').value.trim(), D: $('e-D').value.trim(), javob: $('e-javob').value};
+    for (const k in v) if (v[k] !== t[k]) ed[k] = v[k];
+    const q = +$('e-q').value; if (q) ed.qiyinlik = q;
+    const iz = $('e-izoh').value.trim(); if (iz) ed.izoh = iz;
+    if ($('e-off').checked) ed.off = true;
+    saveEdit(t.id, Object.keys(ed).length ? ed : null).then(() => { toast('Saqlandi'); refresh(); }, () => toast('Saqlanmadi, internetni tekshiring'));
+  }
+});
+
+(async () => {
+  const d = await (await fetch('testlar.json')).json();
+  RAW = d.testlar; MODS = d.modullar;
+  if (REMOTE) {
+    window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand();
+    try {
+      const c = await Bio.content(); if (c) ADM = {edits: c.edits || {}, video: c.video || {}};
+      for (let from = 0; ; from += 1000) {
+        $('sub').textContent = `Javoblar yuklanmoqda… ${LOG.length}`;
+        const r = await Bio.call('/admin/answers', {from}, 30000); LOG.push(...r.rows); USERS = r.users || 0;
+        if (!r.more) break;
+      }
+    } catch (e) {
+      $('sub').textContent = e.status === 403 ? 'Bu panel faqat admin uchun.' : 'Server bilan bogʻlanib boʻlmadi. Keyinroq qayta oching.';
+      if (e.status === 403) { $('app').innerHTML = ''; return; }
+    }
+  }
+  const h = window.claude?.hot; if (h?.data?.tab) S = h.data;
+  refresh();
+})();
+}
+</script>
+</body>
+</html>

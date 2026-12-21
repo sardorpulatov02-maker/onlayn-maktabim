@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Onlayn maktabim · Biologiya</title>
+<meta name="claude:search" content="O'zbek tilidagi biologiya o'quv ilovasi: 20 modul bo'yicha nazariya va 700 ta yopiq test. Foydalanuvchi avval modul nazariyasini o'qiydi, keyin test yechadi, javobi darhol tekshiriladi, natijalar va zaif mavzular statistikasi ko'rsatiladi. Telegram mini ilovasi uchun mo'ljallangan, yashil rangli mobil interfeys.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfdfb,#0f1712);--hd:light-dark(#e4f5ea,#173322);--hdi:light-dark(#0f5132,#e6efe8);--tile:light-dark(#fff,rgba(255,255,255,.08));--card:light-dark(#fff,#18231b);--ink:light-dark(#14201a,#e6efe8);--mute:light-dark(#5b6b61,#93a69a);--g:#23935a;--gd:light-dark(#17703f,#3fb075);--acc:#f5c04a;--bad:#d2483a;--line:light-dark(#e3ebe5,#26352b);--soft:light-dark(#f1f7f2,#121c15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--hd);color:var(--hdi);padding:22px 16px 56px}
+header .in,main{max-width:640px;margin:0 auto}
+h1{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:800}
+header p{margin:0;opacity:.85}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+.stats div{background:var(--tile);border-radius:12px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stats b{display:block;font-size:24px;line-height:1.1}
+.stats span{font-size:13px;opacity:.85}
+main{padding:0 16px 40px;margin-top:-36px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.mod{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:12px}
+.tabs button{min-height:44px;border-radius:10px;font-weight:700;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--card);color:var(--gd);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+details{border-top:1px solid var(--line)}details:first-of-type{border-top:0}
+summary{padding:14px 2px;font-weight:700;cursor:pointer;min-height:44px}
+.th p{margin:0 0 12px}.th h3{font-size:16px;margin:16px 0 6px;color:var(--gd)}.th ul{margin:0 0 12px;padding-inline-start:20px}.th li{margin-bottom:6px}
+.th pre{font:13px/1.45 ui-monospace,Menlo,monospace;margin:0 0 12px;padding:10px;background:var(--soft);border-radius:10px;width:max-content;min-width:100%}
+.scroll{overflow-x:auto}
+.thc img{max-width:100%;height:auto;display:block;margin:8px auto;border-radius:8px;background:#fff}
+.thc table{border-collapse:collapse;font-size:14px;line-height:1.4;margin:0 0 12px;min-width:100%}
+.thc td,.thc th{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:start}
+.thc thead td,.thc th,.thc table>tbody:first-child>tr:first-child td{background:var(--hd);font-weight:700}
+.thc .tw{overflow-x:auto;margin:0 0 12px}
+.thc math{font-size:1.05em}
+.vid{display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--soft);margin-bottom:8px;color:inherit;text-decoration:none;font-weight:600;min-height:44px}
+.vid i{width:32px;height:32px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.tag{font-size:12px;color:var(--gd);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--g);color:#fff;border-radius:12px;padding:12px 16px;min-height:44px;font-weight:700;flex:1 1 140px}
+.btn.alt{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn.y{background:var(--acc);color:#14201a}
+h2{font-size:18px;margin:18px 4px 8px}
+.mod{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:12px;border-radius:14px;background:var(--card);margin-bottom:8px;min-height:44px}
+.mod .n{width:36px;height:36px;border-radius:10px;background:var(--hd);display:grid;place-items:center;font-weight:800;color:var(--gd)}
+.mod .t{font-weight:600;line-height:1.3}
+.mod .p{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--g)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.chip{padding:8px 14px;border-radius:20px;border:1.5px solid var(--line);min-height:40px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0}
+.top .back{width:44px;height:44px;border-radius:12px;background:var(--card);font-size:20px}
+.top .ttl{font-weight:700;line-height:1.25}
+.q{white-space:pre-line;font-size:17px;font-weight:600}
+.lvl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;width:100%;text-align:start;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);margin-top:8px;min-height:48px}
+.opt b{width:32px;height:32px;border-radius:8px;background:var(--soft);display:grid;place-items:center}
+.opt.ok{border-color:var(--g);background:color-mix(in srgb,var(--g) 14%,var(--card))}
+.opt.ok b{background:var(--g);color:#fff}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opt.no b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.big{font-size:52px;font-weight:800;line-height:1;color:var(--gd)}
+.muted{color:var(--mute);font-size:14px}
+.err{border-inline-start:4px solid var(--bad);padding-inline-start:12px;margin:14px 0}
+.err .q{font-size:15px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:20px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px;text-align:center">Testlar yuklanmoqda…</p></div>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="stats.js"></script>
+<script>
+{
+const tg = window.Telegram?.WebApp;
+const app = document.getElementById('app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LV = {1:'Oson',2:'Oʻrtacha',3:'Qiyin'};
+let DB = null, MODS = {}, AUTO = {}, ADM = {edits:{}, video:{}};
+const TH = {};  // modul nazariyasi (yuklangani)
+const lvl = t => (ADM.edits[t.id]?.qiyinlik) || AUTO[t.id] || t.qiyinlik;  // admin > avtomatik > muallif
+
+// ---- saqlash: har bir savol bo'yicha natija + javoblar jurnali (keyin serverga yuboriladi)
+const KEY = 'bio_v1';
+let store = {q:{}, log:[], days:[], read:{}};
+try { store = Object.assign(store, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch {} };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+
+function streak() {
+  const set = new Set(store.days); let n = 0; const d = new Date();
+  if (!set.has(today())) d.setDate(d.getDate() - 1);
+  for (;;) { const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; if (!set.has(k)) break; n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+function modStat(m) {
+  const ts = DB.filter(t => t.modul === m); let seen = 0, ok = 0;
+  for (const t of ts) { const s = store.q[t.id]; if (s) { seen++; if (s.last) ok++; } }
+  return {total: ts.length, seen, ok};
+}
+
+// ---- holat (sahifa yangilansa ham saqlanadi)
+let S = {view:'home'};
+window.claude?.hot?.snapshot(() => S);
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startQuiz(title, pool, n = 10) {
+  if (!pool.length) return;
+  S = {view:'quiz', title, ids: shuffle(pool).slice(0, n).map(t => t.id), i: 0, picked: null, ans: [], t0: Date.now(), back: S.view === 'mod' ? {view:'mod', m:S.m, lv:S.lv, tab:'test'} : {view:'home'}};
+  render();
+}
+function pick(L) {
+  if (S.picked) return;
+  const t = byId[S.ids[S.i]], ok = L === t.javob;
+  S.picked = L; S.ans.push({id: t.id, L, ok});
+  const s = store.q[t.id] || {n:0, ok:0};
+  s.n++; if (ok) s.ok++; s.last = ok; store.q[t.id] = s;
+  // jurnal: savol, tanlangan variant, to'g'riligi, sarflangan vaqt -> savol sifatini tahlil qilish uchun
+  const rec = {id: t.id, L, ok, ms: Date.now() - S.t0, at: Date.now()};
+  store.log.push({...rec, u: tg?.initDataUnsafe?.user?.id || null});
+  Bio.queue(rec);
+  if (store.log.length > 5000) store.log = store.log.slice(-5000);
+  if (!store.days.includes(today())) store.days.push(today());
+  save();
+  tg?.HapticFeedback?.notificationOccurred(ok ? 'success' : 'error');
+  render();
+}
+function next() {
+  if (S.i + 1 >= S.ids.length) S = {view:'result', title:S.title, ans:S.ans, back:S.back};
+  else { S.i++; S.picked = null; S.t0 = Date.now(); }
+  render(); scrollTo(0, 0);
+}
+
+// ---- ekranlar
+function home() {
+  const vals = Object.values(store.q), seen = vals.length, ok = vals.filter(v => v.last).length;
+  const wrong = DB.filter(t => store.q[t.id] && !store.q[t.id].last);
+  const name = tg?.initDataUnsafe?.user?.first_name;
+  return `<header><div class="in">
+    <h1>Onlayn maktabim</h1><p>${name ? esc(name) + ', ' : ''}Biologiya · 5–11-sinf va abituriyentlar uchun ${DB.length} ta test</p>
+    <div class="stats"><div><b>${seen}</b><span>yechilgan</span></div><div><b>${seen ? Math.round(ok / seen * 100) : 0}%</b><span>toʻgʻri</span></div><div><b>${streak()}</b><span>kun ketma-ket</span></div></div>
+  </div></header><main>
+    <div class="card row">
+      <button class="btn y" data-a="mix">Aralash test · 20 ta</button>
+      <button class="btn alt" data-a="wrong" ${wrong.length ? '' : 'disabled style="opacity:.5"'}>Xatolar ustida ishlash${wrong.length ? ' · ' + wrong.length : ''}</button>
+      <button class="btn alt" data-a="stats">Statistika</button>
+    </div>
+    <h2>Modullar</h2>
+    ${Object.keys(MODS).map(Number).map(m => { const s = modStat(m); return `<button class="mod" data-m="${m}">
+      <span class="n">${m}</span><span><span class="t">${esc(MODS[m])}</span>${store.read[m] ? '<span class="tag"> · nazariya ✓</span>' : ''}<div class="bar"><i style="width:${s.seen / s.total * 100}%"></i></div></span>
+      <span class="p">${s.seen}/${s.total}</span></button>`; }).join('')}
+    <p class="note">Nazariya va testlar “Biologiya” qoʻllanmasi va mashq daftari (20 modul) asosida. ${Bio.remote() ? '' : '<a href="admin.html" style="color:var(--gd)">Oʻqituvchi paneli</a>'}</p>
+  </main>`;
+}
+function theory(m) {
+  const d = TH[m];
+  if (!d) { loadTheory(m); return '<div class="card">Nazariya yuklanmoqda…</div>'; }
+  const vids = ADM.video[m] || [];
+  // Nazariya matni o'zimizning qo'llanmadan (Word) tayyorlangan, ruxsat etilgan teglar bilan tozalangan HTML
+  return `${vids.length ? `<div class="card"><h2 style="margin:0 0 10px">Video darslar</h2>${vids.map(v => `<a class="vid" href="${esc(v.url)}" target="_blank" rel="noopener" data-link="${esc(v.url)}"><i>▶</i>${esc(v.t || v.url)}</a>`).join('')}</div>` : ''}
+    <div class="card th">${d.bolimlar.map((s, i) => `<details ${i === 0 ? 'open' : ''}><summary>${esc(s.t)}</summary><div class="thc">${s.html}</div></details>`).join('')}</div>
+    <button class="btn" style="width:100%;margin-bottom:12px" data-a="totest">Oʻqib chiqdim · topshiriqlarga oʻtish</button>`;
+}
+async function loadTheory(m) {
+  try { const r = await fetch(`nazariya/${m}.json`); TH[m] = await r.json(); } catch { TH[m] = {bolimlar: [{t: 'Nazariya yuklanmadi', html: '<p>Internet aloqasini tekshirib, qayta oching.</p>'}]}; }
+  if (S.view === 'mod' && S.m === m) render();
+}
+function modView() {
+  const m = S.m, s = modStat(m), lv = S.lv || 0, tab = S.tab || 'naz';
+  return `<main style="margin-top:0"><div class="top"><button class="back" data-a="home" aria-label="Orqaga">←</button><div class="ttl">${m}-modul. ${esc(MODS[m])}</div></div>
+    <div class="tabs"><button data-tab="naz" aria-pressed="${tab === 'naz'}">1. Nazariya</button><button data-tab="test" aria-pressed="${tab === 'test'}">2. Topshiriqlar</button></div>
+    ${tab === 'naz' ? theory(m) : `<div class="card"><div class="muted">Yechilgan: ${s.seen} / ${s.total} · toʻgʻri: ${s.ok}</div>
+    <div class="bar"><i style="width:${s.seen / s.total * 100}%"></i></div>
+    <h2 style="margin:16px 0 0">Qiyinlik</h2>
+    <div class="chips">${['Hammasi','Oson','Oʻrtacha','Qiyin'].map((x, i) => `<button class="chip" data-lv="${i}" aria-pressed="${lv === i}">${x}</button>`).join('')}</div>
+    <div class="row"><button class="btn" data-a="go10">10 ta savol</button><button class="btn alt" data-a="goall">Butun modul</button></div>
+    ${store.read[m] ? '' : '<p class="muted" style="margin:12px 0 0">Avval nazariyani oʻqib chiqish tavsiya etiladi.</p>'}</div>`}</main>`;
+}
+function quiz() {
+  const t = byId[S.ids[S.i]];
+  return `<main style="margin-top:0"><div class="top"><button class="back" data-a="quit" aria-label="Chiqish">×</button>
+    <div style="flex:1"><div class="ttl">${esc(S.title)}</div><div class="bar"><i style="width:${(S.i + (S.picked ? 1 : 0)) / S.ids.length * 100}%"></i></div></div>
+    <span class="muted">${S.i + 1}/${S.ids.length}</span></div>
+    <div class="card"><div class="lvl">${t.modul}-modul · ${LV[lvl(t)] || ''}</div><div class="q">${esc(t.savol)}</div>
+    ${'ABCD'.split('').map(L => { let c = ''; if (S.picked) { if (L === t.javob) c = 'ok'; else if (L === S.picked) c = 'no'; }
+      return `<button class="opt ${c}" data-o="${L}" ${S.picked ? 'disabled' : ''}><b>${L}</b><span>${esc(t[L])}</span></button>`; }).join('')}
+    ${S.picked && t.izoh ? `<p style="margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft)"><b>Izoh:</b> ${esc(t.izoh)}</p>` : ''}
+    </div>
+    ${S.picked ? `<button class="btn" style="width:100%" data-a="next">${S.i + 1 >= S.ids.length ? 'Natijani koʻrish' : 'Keyingi savol'}</button>` : ''}
+  </main>`;
+}
+function result() {
+  const ok = S.ans.filter(a => a.ok).length, n = S.ans.length, errs = S.ans.filter(a => !a.ok);
+  return `<main style="margin-top:0"><div class="top"><div class="ttl">${esc(S.title)}</div></div>
+    <div class="card" style="text-align:center"><div class="big">${ok}/${n}</div><div class="muted">${Math.round(ok / n * 100)}% toʻgʻri</div>
+    <div class="row" style="margin-top:14px"><button class="btn" data-a="again">Yana bir bor</button><button class="btn alt" data-a="done">Bosh sahifa</button></div></div>
+    ${errs.length ? `<h2>Xatolar</h2><div class="card">${errs.map(a => { const t = byId[a.id];
+      return `<div class="err"><div class="lvl">${t.modul}-modul, ${t.raqam}-savol</div><div class="q">${esc(t.savol)}</div>
+      <p style="margin:6px 0 0">Sizning javobingiz: <b style="color:var(--bad)">${a.L}) ${esc(t[a.L])}</b><br>Toʻgʻri javob: <b style="color:var(--gd)">${t.javob}) ${esc(t[t.javob])}</b></p></div>`; }).join('')}</div>` : ''}
+  </main>`;
+}
+function statsView() {
+  const rows = Object.keys(MODS).map(Number).map(m => ({m, ...modStat(m)}));
+  const tried = rows.filter(r => r.seen).sort((a, b) => a.ok / a.seen - b.ok / b.seen);
+  return `<main style="margin-top:0"><div class="top"><button class="back" data-a="home" aria-label="Orqaga">←</button><div class="ttl">Statistika</div></div>
+    ${tried.length ? `<div class="card"><h2 style="margin:0 0 4px">Eng zaif mavzular</h2><p class="muted" style="margin:0 0 10px">Shu modullarni takrorlash tavsiya etiladi</p>
+      ${tried.slice(0, 3).map(r => `<button class="mod" data-m="${r.m}" style="background:var(--bg)"><span class="n">${r.m}</span><span class="t">${esc(MODS[r.m])}</span><span class="p">${Math.round(r.ok / r.seen * 100)}%</span></button>`).join('')}</div>` : ''}
+    <div class="card"><h2 style="margin:0 0 10px">Modullar boʻyicha toʻgʻri javoblar</h2>
+    ${rows.map(r => `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14px"><span>${r.m}. ${esc(MODS[r.m])}</span><span class="muted">${r.seen ? Math.round(r.ok / r.seen * 100) + '%' : '—'}</span></div>
+      <div class="bar"><i style="width:${r.seen ? r.ok / r.seen * 100 : 0}%;background:${r.seen && r.ok / r.seen < .5 ? 'var(--bad)' : 'var(--g)'}"></i></div></div>`).join('')}</div></main>`;
+}
+
+let byId = {};
+function render() {
+  app.innerHTML = ({home, mod: modView, quiz, result, stats: statsView})[S.view]();
+  for (const t of app.querySelectorAll('.thc table:not(.w)')) { t.classList.add('w'); const w = document.createElement('div'); w.className = 'tw'; t.replaceWith(w); w.append(t); }
+  if (tg) { S.view === 'home' ? tg.BackButton?.hide() : tg.BackButton?.show(); }
+}
+app.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const a = b.dataset.a;
+  if (b.dataset.m) { S = {view:'mod', m:+b.dataset.m, lv:0, tab:'naz'}; render(); scrollTo(0, 0); return; }
+  if (b.dataset.tab) { S.tab = b.dataset.tab; render(); return; }
+  if (b.dataset.lv) { S.lv = +b.dataset.lv; render(); return; }
+  if (b.dataset.o) return pick(b.dataset.o);
+  const pool = () => DB.filter(t => t.modul === S.m && (!S.lv || lvl(t) === S.lv));
+  if (a === 'home' || a === 'done' || a === 'quit') { S = a === 'quit' ? S.back : {view:'home'}; if (a === 'done') S = {view:'home'}; render(); }
+  else if (a === 'stats') { S = {view:'stats'}; render(); }
+  else if (a === 'mix') startQuiz('Aralash test', DB, 20);
+  else if (a === 'wrong') startQuiz('Xatolar ustida ishlash', DB.filter(t => store.q[t.id] && !store.q[t.id].last), 20);
+  else if (a === 'go10') startQuiz(`${S.m}-modul`, pool(), 10);
+  else if (a === 'goall') startQuiz(`${S.m}-modul`, pool(), 999);
+  else if (a === 'next') next();
+  else if (a === 'totest') { store.read[S.m] = true; save(); S.tab = 'test'; render(); scrollTo(0, 0); }
+  else if (a === 'again') { const ids = S.ans.map(x => x.id); S = {view:'quiz', title:S.title, ids: shuffle(ids), i:0, picked:null, ans:[], t0:Date.now(), back:S.back}; render(); }
+});
+app.addEventListener('click', e => { const a = e.target.closest('a[data-link]'); if (a && tg?.openLink) { e.preventDefault(); tg.openLink(a.dataset.link); } });
+tg?.BackButton?.onClick(() => { S = S.view === 'quiz' ? S.back : {view:'home'}; render(); });
+
+async function boot(saved) {
+  tg?.ready(); tg?.expand();
+  const r = await fetch('testlar.json'); const d = await r.json();
+  const c = await Bio.content();
+  if (c) { ADM = {edits: c.edits || {}, video: c.video || {}}; AUTO = c.auto || {}; }
+  else ADM = Bio.admin();
+  DB = Bio.apply(d.testlar, ADM).filter(t => !t.off); MODS = d.modullar;
+  if (!c) try { const an = Bio.analyze(DB); for (const k in an) if (an[k].auto) AUTO[k] = an[k].auto; } catch {}
+  Bio.flush(); byId = Object.fromEntries(DB.map(t => [t.id, t]));
+  if (saved?.view && (saved.view !== 'quiz' || saved.ids?.every(i => byId[i]))) S = saved;
+  render();
+}
+boot(); window.claude?.hot?.ready?.(d => { if (DB && d?.view) { S = d; render(); } });
+}
+</script>
+</body>
+</html>
