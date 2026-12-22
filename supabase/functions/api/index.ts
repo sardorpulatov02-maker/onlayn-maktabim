@@ -147,8 +147,17 @@ Deno.serve(async (req) => {
       await bot(await req.json());
       return json({ ok: true });
     }
-    if (path === "/setup" || path === "/daily") {
+    if (path === "/setup" || path === "/daily" || path === "/diag") {
       if (!env("CRON_KEY") || url.searchParams.get("key") !== env("CRON_KEY")) return json({ ok: false }, 401);
+      if (path === "/diag") {
+        // Tekshiruv: webhook holati va bazaga yozish
+        const w = await tg("getWebhookInfo", {});
+        const ins = await db.from("sozlamalar").upsert({ kalit: "diag", qiymat: { t: new Date().toISOString() } });
+        const r = w.result || {};
+        return json({ token: !!env("BOT_TOKEN"), tg_ok: w.ok, url_ok: r.url === `${env("SUPABASE_URL")}/functions/v1/api/bot`,
+          pending: r.pending_update_count, last_error: r.last_error_message, last_error_date: r.last_error_date,
+          db_write: ins.error ? ins.error.message : "ok", webapp: env("WEBAPP_URL") });
+      }
       if (path === "/daily") return json(await daily());
       const hook = `${env("SUPABASE_URL")}/functions/v1/api/bot`;
       return json({
