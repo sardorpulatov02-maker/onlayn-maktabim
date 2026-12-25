@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#e4f5ea"/>
+  <!-- atom orbitalari: fanlar -->
+  <g fill="none" stroke="#23935a" stroke-width="10" transform="translate(256 210)">
+    <ellipse rx="118" ry="44"/>
+    <ellipse rx="118" ry="44" transform="rotate(60)"/>
+    <ellipse rx="118" ry="44" transform="rotate(-60)"/>
+  </g>
+  <circle cx="256" cy="210" r="24" fill="#f5c04a"/>
+  <circle cx="374" cy="210" r="11" fill="#17703f"/>
+  <circle cx="197" cy="108" r="11" fill="#17703f"/>
+  <circle cx="197" cy="312" r="11" fill="#17703f"/>
+  <!-- kitob -->
+  <path d="M256 330 C220 306 172 300 130 305 L130 392 C172 387 220 394 256 418 Z" fill="#23935a"/>
+  <path d="M256 330 C292 306 340 300 382 305 L382 392 C340 387 292 394 256 418 Z" fill="#17703f"/>
+  <path d="M256 330 L256 418" stroke="#e4f5ea" stroke-width="5"/>
+</svg>

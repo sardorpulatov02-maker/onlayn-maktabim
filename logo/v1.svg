@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#1f8a52"/>
+  <circle cx="256" cy="256" r="256" fill="#23935a"/>
+  <!-- nihol -->
+  <path d="M256 300 C256 250 256 215 256 180" stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M256 222 C220 222 186 200 176 160 C214 154 250 172 256 222 Z" fill="#b9ecc9"/>
+  <path d="M256 196 C286 194 318 170 330 128 C290 124 258 150 256 196 Z" fill="#f5c04a"/>
+  <!-- ochiq kitob -->
+  <path d="M256 318 C216 292 166 284 118 290 L118 384 C166 378 216 386 256 412 Z" fill="#ffffff"/>
+  <path d="M256 318 C296 292 346 284 394 290 L394 384 C346 378 296 386 256 412 Z" fill="#e4f5ea"/>
+  <path d="M256 318 L256 412" stroke="#1f8a52" stroke-width="5"/>
+  <path d="M142 312 C176 309 208 314 236 328 M142 336 C176 333 208 338 236 352 M142 360 C176 357 208 362 236 376" stroke="#9fd7b4" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M370 312 C336 309 304 314 276 328 M370 336 C336 333 304 338 276 352 M370 360 C336 357 304 362 276 376" stroke="#9fd7b4" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

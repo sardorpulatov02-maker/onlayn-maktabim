@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#23935a"/>
+  <!-- bitiruvchi qalpoqcha -->
+  <path d="M256 112 L392 168 L256 224 L120 168 Z" fill="#f5c04a"/>
+  <path d="M176 192 L176 236 C206 256 306 256 336 236 L336 192 L256 225 Z" fill="#d9a632"/>
+  <path d="M372 176 L372 232" stroke="#f5c04a" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="372" cy="240" r="11" fill="#f5c04a"/>
+  <text x="256" y="388" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="150" fill="#ffffff" letter-spacing="-4">OM</text>
+</svg>
